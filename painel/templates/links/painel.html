@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block titulo %}Meus links{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <div>
+    <h1>Olá, {{ user.first_name|default:user.username }}</h1>
+    <p class="sub">Cole um endereço longo e receba um link curto na hora.</p>
+  </div>
+</div>
+
+<section class="cartao" aria-label="Encurtar link">
+  <form method="post" action="{% url 'novo_link' %}" class="encurtar">
+    {% csrf_token %}
+    <div class="campo-url">
+      <label class="visualmente-oculto" for="id_url_destino" hidden>URL de destino</label>
+      {{ form.url_destino }}
+    </div>
+    <div>
+      <label for="id_codigo" hidden>Código personalizado</label>
+      {{ form.codigo }}
+    </div>
+    <button class="botao" type="submit">Encurtar</button>
+  </form>
+  <p class="encurtar-mais">Quer título ou data de expiração? Use o <a href="{% url 'novo_link' %}">formulário completo</a>.</p>
+</section>
+
+<div class="grade-3" style="margin-top:20px">
+  <div class="cartao numero destaque"><div class="rotulo">Cliques nos últimos 7 dias</div><div class="valor">{{ cliques_semana|intcomma }}</div></div>
+  <div class="cartao numero"><div class="rotulo">Cliques no total</div><div class="valor">{{ total_cliques|intcomma }}</div></div>
+  <div class="cartao numero"><div class="rotulo">Links criados</div><div class="valor">{{ total_links|intcomma }}</div></div>
+</div>
+
+<section class="cartao" style="margin-top:20px">
+  <div class="cartao-cabecalho">
+    <h2>Seus links</h2>
+    <form class="busca" method="get" role="search">
+      <input type="search" name="q" value="{{ busca }}" placeholder="Buscar código, título ou URL" aria-label="Buscar links">
+    </form>
+  </div>
+  {% if links %}
+  <ul class="lista-links">
+    {% for link in links %}
+    <li>
+      <div style="min-width:0">
+        <a class="link-curto" href="{% url 'detalhe_link' link.pk %}"><span class="base">{{ ENCURTA_URL_BASE|cut:"http://"|cut:"https://" }}/</span>{{ link.codigo }}</a>
+        <span class="selo {{ link.situacao }}">{{ link.situacao }}</span>
+        <span class="link-destino" title="{{ link.url_destino }}">{{ link.url_destino }}</span>
+        {% if link.titulo %}<div class="link-titulo">{{ link.titulo }}</div>{% endif %}
+      </div>
+      <div class="contagem"><b>{{ link.total_cliques|intcomma }}</b><span>{{ link.cliques_7d }} em 7 dias</span></div>
+      <div class="acoes">
+        <button type="button" class="botao secundario pequeno copiar" data-copiar="{{ link.url_curta }}">Copiar</button>
+        <a class="botao fantasma pequeno" href="{% url 'detalhe_link' link.pk %}">Estatísticas</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% elif busca %}
+    <div class="vazio"><b>Nada encontrado</b>Nenhum link combina com “{{ busca }}”.</div>
+  {% else %}
+    <div class="vazio"><b>Nenhum link ainda</b>Cole um endereço no campo acima para criar o primeiro.</div>
+  {% endif %}
+</section>
+{% endblock %}

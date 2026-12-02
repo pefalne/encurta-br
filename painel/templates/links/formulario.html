@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <div>
+    <h1>{{ titulo_pagina }}</h1>
+    {% if link %}<p class="sub">Código <code>{{ link.codigo }}</code> (não muda depois de criado).</p>{% else %}<p class="sub">Só a URL é obrigatória.</p>{% endif %}
+  </div>
+</div>
+<div class="cartao formulario">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="erros-gerais">{{ form.non_field_errors }}</div>{% endif %}
+    {% for campo in form %}{% include "_campo.html" %}{% endfor %}
+    <div class="botoes">
+      <button class="botao" type="submit">{% if link %}Salvar alterações{% else %}Criar link{% endif %}</button>
+      <a class="botao secundario" href="{% if link %}{% url 'detalhe_link' link.pk %}{% else %}{% url 'painel' %}{% endif %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

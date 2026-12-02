@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada{% endblock %}
+{% block conteudo %}
+<div class="vazio" style="padding:80px 20px">
+  <b style="font-size:56px;color:var(--destaque)">404</b>
+  <b>Página não encontrada</b>
+  O endereço pode estar errado ou o link não é seu. <a href="{% url 'inicio' %}">Voltar ao início</a>
+</div>
+{% endblock %}

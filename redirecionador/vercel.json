@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/api" },
+    { "source": "/saude", "destination": "/api?codigo=saude" },
+    { "source": "/:codigo([A-Za-z0-9_-]{1,32})", "destination": "/api?codigo=:codigo" }
+  ]
+}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Excluir link{% endblock %}
+{% block conteudo %}
+<div class="cartao formulario">
+  <h1>Excluir “{{ link.codigo }}”?</h1>
+  <p class="sub" style="margin:12px 0 20px;color:var(--texto-2)">O link deixa de funcionar e todas as estatísticas são apagadas. Isso não tem volta. Se quiser só pausar, <a href="{% url 'detalhe_link' link.pk %}">desative o link</a>.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="botoes">
+      <button class="botao perigo" type="submit">Excluir de vez</button>
+      <a class="botao secundario" href="{% url 'detalhe_link' link.pk %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

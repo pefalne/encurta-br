@@ -1,0 +1,12 @@
+{% if itens %}
+<ul class="barras">
+  {% for f in itens %}
+  <li>
+    <div class="linha"><span>{% if f.extra %}{{ f.extra }} {% endif %}{{ f.rotulo }}</span><span>{{ f.total }} · {{ f.percentual|floatformat:"0" }}%</span></div>
+    <div class="trilho"><div class="preenchido" style="width:{{ f.percentual|stringformat:'.1f' }}%"></div></div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="sem-dados">Sem cliques ainda.</p>
+{% endif %}

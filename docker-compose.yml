@@ -1,0 +1,64 @@
+# Ambiente local completo: Postgres + painel (Django) + redirecionador (Go).
+#   cp .env.example .env   # opcional: sem .env, valem os padrões abaixo
+#   docker compose up -d --build
+# Painel: http://localhost:8000 · Redirecionador: http://localhost:8080
+name: encurta
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-encurta}
+      POSTGRES_USER: ${POSTGRES_USER:-encurta}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-encurta-local}
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  painel:
+    build: ./painel
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-encurta}:${POSTGRES_PASSWORD:-encurta-local}@db:5432/${POSTGRES_DB:-encurta}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-apenas-para-desenvolvimento-local-troque-em-producao}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,painel}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}
+      ENCURTA_URL_BASE: ${ENCURTA_URL_BASE:-http://localhost:8080}
+      SEMEAR_DEMO: ${SEMEAR_DEMO:-1}
+    ports:
+      - "${PAINEL_PORTA:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/saude/')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redirecionador:
+    build: ./redirecionador
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-encurta}:${POSTGRES_PASSWORD:-encurta-local}@db:5432/${POSTGRES_DB:-encurta}?sslmode=disable
+      CACHE_TTL: ${CACHE_TTL:-30s}
+      URL_PAINEL: ${URL_PAINEL:-http://localhost:8000/}
+      PORTA: "8080"
+    ports:
+      - "${REDIRECIONADOR_PORTA:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      painel:
+        condition: service_healthy # as tabelas vêm das migrações do painel
+    healthcheck:
+      test: ["CMD", "/redirecionador", "-checar-saude"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  dados_postgres:

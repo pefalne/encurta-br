@@ -1,0 +1,67 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F12">
+  <title>{% block titulo %}Encurta{% endblock %} · Encurta</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD60A'/%3E%3Cpath d='M9 20l5-5m-1 6.5l-1.5 1.5a3.5 3.5 0 01-5-5L8 16.5m12-2l1.5-1.5a3.5 3.5 0 00-5-5L15 9.5M18 13l-5 5' stroke='%230B0F12' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/encurta.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="{% url 'inicio' %}">
+        <span class="marca-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B0F12" stroke-width="2.6" stroke-linecap="round"><path d="M10 14l4-4M9.5 16.5 8 18a3.5 3.5 0 0 1-5-5l1.5-1.5M14.5 7.5 16 6a3.5 3.5 0 0 1 5 5l-1.5 1.5"/></svg>
+        </span>
+        encurta
+      </a>
+      <nav class="nav">
+        {% if user.is_authenticated %}
+          <a href="{% url 'painel' %}">Meus links</a>
+          <a href="{% url 'novo_link' %}">Novo link</a>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+          <span class="usuario">{{ user.username }}</span>
+          <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="link" type="submit">Sair</button></form>
+        {% else %}
+          <a href="{% url 'entrar' %}">Entrar</a>
+          <a class="botao pequeno" href="{% url 'cadastro' %}">Criar conta</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      {% if messages %}
+        <ul class="mensagens">
+          {% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% block conteudo %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>Encurta · projeto open source (MIT)</span>
+      <span>Painel em Django · redirecionamento em Go</span>
+    </div>
+  </footer>
+  <script>
+    // Botões "Copiar": copiam o texto de data-copiar para a área de transferência.
+    document.addEventListener("click", function (e) {
+      var botao = e.target.closest("[data-copiar]");
+      if (!botao || !navigator.clipboard) return;
+      navigator.clipboard.writeText(botao.dataset.copiar).then(function () {
+        botao.classList.add("copiado");
+        setTimeout(function () { botao.classList.remove("copiado"); }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block titulo %}{{ link.codigo }}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <div style="min-width:0">
+    <p class="sub" style="margin:0 0 6px"><a href="{% url 'painel' %}">← Meus links</a></p>
+    <h1>{{ link.titulo|default:link.codigo }}</h1>
+    <div class="url-grande">
+      <a class="link-curto" href="{{ link.url_curta }}" target="_blank" rel="noopener"><span class="base">{{ ENCURTA_URL_BASE|cut:"http://"|cut:"https://" }}/</span>{{ link.codigo }}</a>
+      <button type="button" class="botao secundario pequeno copiar" data-copiar="{{ link.url_curta }}">Copiar</button>
+      <span class="selo {{ link.situacao }}">{{ link.situacao }}</span>
+    </div>
+    <div class="meta">
+      <span>Destino: <b class="mono" style="word-break:break-all">{{ link.url_destino }}</b></span>
+    </div>
+    <div class="meta">
+      <span>Criado em <b>{{ link.criado_em|date:"d/m/Y H:i" }}</b></span>
+      <span>Expira: <b>{% if link.expira_em %}{{ link.expira_em|date:"d/m/Y H:i" }}{% else %}nunca{% endif %}</b></span>
+      <span>Último clique: <b>{% if estat.ultimo_clique %}{{ estat.ultimo_clique|naturaltime }}{% else %}nenhum{% endif %}</b></span>
+    </div>
+  </div>
+  <div class="acoes">
+    <a class="botao secundario pequeno" href="{% url 'editar_link' link.pk %}">Editar</a>
+    <form method="post" action="{% url 'alternar_link' link.pk %}">{% csrf_token %}
+      <button class="botao secundario pequeno" type="submit">{% if link.ativo %}Desativar{% else %}Ativar{% endif %}</button>
+    </form>
+    <a class="botao fantasma pequeno" href="{% url 'excluir_link' link.pk %}">Excluir</a>
+  </div>
+</div>
+
+<div class="grade-4">
+  <div class="cartao numero destaque"><div class="rotulo">Total de cliques</div><div class="valor">{{ estat.total|intcomma }}</div></div>
+  <div class="cartao numero"><div class="rotulo">Últimos 30 dias</div><div class="valor">{{ estat.ultimos_30|intcomma }}</div></div>
+  <div class="cartao numero"><div class="rotulo">Últimos 7 dias</div><div class="valor">{{ estat.ultimos_7|intcomma }}</div></div>
+  <div class="cartao numero"><div class="rotulo">Hoje</div><div class="valor">{{ estat.hoje|intcomma }}</div></div>
+</div>
+
+<section class="cartao" style="margin-top:20px">
+  <div class="cartao-cabecalho"><h2>Cliques por dia</h2><span class="sub" style="color:var(--texto-3);font-size:13px">últimos 30 dias · pico de {{ estat.grafico.maximo }}</span></div>
+  {% with g=estat.grafico %}
+  <svg class="grafico" viewBox="0 0 {{ g.largura }} {{ g.altura }}" role="img" aria-label="Gráfico de barras com {{ g.total }} cliques nos últimos 30 dias">
+    {% for l in g.linhas %}
+      <line class="guia" x1="{{ g.x0 }}" x2="{{ g.x1 }}" y1="{{ l.y }}" y2="{{ l.y }}"/>
+      <text class="guia-texto" x="{{ g.x_rotulo }}" y="{{ l.y }}" dy="4" text-anchor="end">{{ l.valor }}</text>
+    {% endfor %}
+    {% for b in g.barras %}
+      <g>
+        <title>{{ b.dia }}: {{ b.total }} clique{{ b.total|pluralize }}</title>
+        <rect class="barra{% if not b.total %} zero{% endif %}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="2"/>
+        {% if b.rotulo %}<text class="eixo-texto" x="{{ b.cx }}" y="{{ g.base_rotulo }}" text-anchor="middle">{{ b.dia }}</text>{% endif %}
+      </g>
+    {% endfor %}
+  </svg>
+  {% endwith %}
+</section>
+
+<div class="grade-3c" style="margin-top:20px">
+  <section class="cartao"><h2>Países</h2>{% include "links/_barras.html" with itens=estat.paises %}</section>
+  <section class="cartao"><h2>Origem (referer)</h2>{% include "links/_barras.html" with itens=estat.referers %}</section>
+  <section class="cartao"><h2>Dispositivos</h2>{% include "links/_barras.html" with itens=estat.dispositivos %}</section>
+</div>
+{% endblock %}

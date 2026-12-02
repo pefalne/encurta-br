@@ -1,0 +1,26 @@
+# Ambiente
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+painel/db.sqlite3
+painel/staticfiles/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Go
+redirecionador/redirecionador
+redirecionador/*.test
+*.out
+
+# Vercel / editores / sistema
+.vercel/
+.idea/
+.vscode/
+.DS_Store

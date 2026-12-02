@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Links curtos com estatística{% endblock %}
+{% block conteudo %}
+<section class="heroi">
+  <div>
+    <h1>Links curtos.<br><em>Números claros.</em></h1>
+    <p class="lead">Transforme endereços enormes em links fáceis de compartilhar e veja de onde vêm os cliques: dia a dia, país, origem e tipo de aparelho.</p>
+    <div class="chamadas">
+      <a class="botao" href="{% url 'cadastro' %}">Criar conta grátis</a>
+      <a class="botao secundario" href="{% url 'entrar' %}">Já tenho conta</a>
+    </div>
+  </div>
+  <div class="demo" aria-hidden="true">
+    <div class="entrada">https://www.exemplo.com.br/campanhas/2026/dezembro/oferta?utm_source=instagram&amp;utm_medium=bio</div>
+    <div class="seta">↓</div>
+    <div class="saida">{{ ENCURTA_URL_BASE|cut:"http://"|cut:"https://" }}/natal</div>
+    <div class="mini">
+      <i style="height:20%"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:76%"></i><i style="height:100%"></i><i style="height:84%"></i><i style="height:66%"></i>
+    </div>
+  </div>
+</section>
+<section class="recursos">
+  <div class="cartao"><span class="num">01</span><h2>Seu código, se quiser</h2><p>Gere um código aleatório ou escolha um nome fácil de lembrar, como <code>/natal</code>.</p></div>
+  <div class="cartao"><span class="num">02</span><h2>Prazo e liga/desliga</h2><p>Defina data de expiração e desative um link a qualquer momento, sem apagar o histórico.</p></div>
+  <div class="cartao"><span class="num">03</span><h2>Estatística sem enrolação</h2><p>Cliques dos últimos 30 dias, países, sites de origem e aparelhos, tudo numa página.</p></div>
+</section>
+{% endblock %}

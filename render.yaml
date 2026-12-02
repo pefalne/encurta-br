@@ -1,0 +1,24 @@
+# Blueprint do Render: painel Django no plano gratuito.
+# O banco é o Postgres gratuito da Neon (não o do Render, que expira em 30 dias).
+services:
+  - type: web
+    name: encurta-painel
+    runtime: python
+    plan: free
+    rootDir: painel
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --access-logfile -
+    healthCheckPath: /saude/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        sync: false # cole a connection string da Neon (com ?sslmode=require)
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_COOKIES_SEGUROS
+        value: "1"
+      - key: ENCURTA_URL_BASE
+        sync: false # endereço do redirecionador na Vercel, ex.: https://encurta-br.vercel.app
