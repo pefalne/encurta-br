@@ -1,5 +1,7 @@
 # Encurta
 
+[![CI](https://img.shields.io/github/actions/workflow/status/pefalne/encurta-br/ci.yml?branch=main&label=CI)](https://github.com/pefalne/encurta-br/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/encurta-br/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/encurta-br/actions/workflows/codeql.yml)
+
 Encurtador de links com estatísticas, feito em dois serviços que dividem o mesmo PostgreSQL:
 
 - **painel/**: Django 5 (Python 3.12). Conta de usuário, criação e gestão dos links, estatísticas e Django admin.
