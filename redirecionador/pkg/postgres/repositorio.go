@@ -13,7 +13,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/pefalne/encurta-br/redirecionador/internal/encurtador"
+	"github.com/pefalne/encurta-br/redirecionador/pkg/encurtador"
 )
 
 // Repositorio acessa o Postgres compartilhado com o painel.

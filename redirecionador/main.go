@@ -14,8 +14,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/pefalne/encurta-br/redirecionador/internal/encurtador"
-	"github.com/pefalne/encurta-br/redirecionador/internal/postgres"
+	"github.com/pefalne/encurta-br/redirecionador/pkg/encurtador"
+	"github.com/pefalne/encurta-br/redirecionador/pkg/postgres"
 )
 
 func main() {
