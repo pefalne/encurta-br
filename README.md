@@ -7,6 +7,8 @@ Encurtador de links com estatísticas, feito em dois serviços que dividem o mes
 - **painel/**: Django 5 (Python 3.12). Conta de usuário, criação e gestão dos links, estatísticas e Django admin.
 - **redirecionador/**: Go (só biblioteca padrão + [pgx](https://github.com/jackc/pgx)). Responde `GET /{codigo}` com 302 e registra o clique.
 
+**No ar:** painel em https://encurta-painel-pefalne.vercel.app · redirecionador em https://encurta-pefalne.vercel.app (teste: [encurta-pefalne.vercel.app/repo](https://encurta-pefalne.vercel.app/repo) leva a este repositório).
+
 ![Página de estatísticas de um link](docs/painel.png)
 
 ## O que ele faz
