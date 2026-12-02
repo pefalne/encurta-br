@@ -165,6 +165,8 @@ O painel ficou no Render e não na Vercel porque o Django precisa de `migrate`, 
    DATABASE_URL='postgresql://…neon.tech/encurta?sslmode=require' DJANGO_DEBUG=1 python manage.py createsuperuser
    ```
 
+> **Opção sem Render:** o painel também roda na Vercel. Crie outro projeto com **Root Directory** `painel` (Framework: Other). O `painel/app.py` expõe a aplicação WSGI, e com a variável `VERCEL` (a Vercel define sozinha) o painel libera os endereços `.vercel.app` e serve os estáticos pelo WhiteNoise sem `collectstatic`. Variáveis: `DATABASE_URL`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` e `DJANGO_DEBUG=0`. As tabelas são criadas rodando `python manage.py migrate` uma vez, apontando para o banco.
+
 ### 3. Redirecionador na Vercel
 
 1. Na Vercel: **Add New → Project**, importe o mesmo repositório.
