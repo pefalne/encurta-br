@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: chore
+  - package-ecosystem: pip
+    directory: /painel
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      pip:
+        patterns: ['*']
+    commit-message:
+      prefix: chore
+  - package-ecosystem: gomod
+    directory: /redirecionador
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      gomod:
+        patterns: ['*']
+    commit-message:
+      prefix: chore
