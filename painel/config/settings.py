@@ -64,6 +64,12 @@ if _HOST_RENDER:
     CSRF_TRUSTED_ORIGINS.append(f"https://{_HOST_RENDER}")
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Na Vercel (função Python): libera os endereços .vercel.app e o HTTPS do proxy.
+NA_VERCEL = bool(os.environ.get("VERCEL"))
+if NA_VERCEL:
+    ALLOWED_HOSTS.append(".vercel.app")
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 # Endereço público do redirecionador (Go). Usado para montar o link curto exibido.
 ENCURTA_URL_BASE = os.environ.get("ENCURTA_URL_BASE", "http://localhost:8080").rstrip("/")
 
@@ -127,11 +133,14 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+# Na Vercel não roda collectstatic: o WhiteNoise serve direto das pastas de estáticos.
+WHITENOISE_USE_FINDERS = NA_VERCEL
+
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
-        if DEBUG or EM_TESTE
+        if DEBUG or EM_TESTE or NA_VERCEL
         else "whitenoise.storage.CompressedManifestStaticFilesStorage"
     },
 }
