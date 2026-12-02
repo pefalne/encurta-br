@@ -6,7 +6,7 @@
 //     instância pode ser congelada logo depois da resposta;
 //   - o pool usa poucas conexões e é criado uma vez por instância "quente".
 //
-// A regra de negócio é a mesma: pacote internal/encurtador.
+// A regra de negócio é a mesma: pacote pkg/encurtador.
 package handler
 
 import (
@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pefalne/encurta-br/redirecionador/internal/encurtador"
-	"github.com/pefalne/encurta-br/redirecionador/internal/postgres"
+	"github.com/pefalne/encurta-br/redirecionador/pkg/encurtador"
+	"github.com/pefalne/encurta-br/redirecionador/pkg/postgres"
 )
 
 var (

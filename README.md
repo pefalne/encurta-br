@@ -31,14 +31,14 @@ flowchart LR
     P -- "migrações, CRUD, estatísticas" --> DB
 ```
 
-Em texto: o painel é o **dono do esquema**. As tabelas `links` e `cliques` são criadas pelas migrações do Django, com os nomes fixados por `db_table` em [`painel/links/models.py`](painel/links/models.py). O redirecionador só lê `links` e grava em `cliques`, com as colunas escritas explicitamente em [`redirecionador/internal/postgres/repositorio.go`](redirecionador/internal/postgres/repositorio.go).
+Em texto: o painel é o **dono do esquema**. As tabelas `links` e `cliques` são criadas pelas migrações do Django, com os nomes fixados por `db_table` em [`painel/links/models.py`](painel/links/models.py). O redirecionador só lê `links` e grava em `cliques`, com as colunas escritas explicitamente em [`redirecionador/pkg/postgres/repositorio.go`](redirecionador/pkg/postgres/repositorio.go).
 
 | Tabela | Colunas usadas pelo Go |
 |---|---|
 | `links` | `id`, `codigo`, `url_destino`, `ativo`, `expira_em` |
 | `cliques` | `link_id`, `criado_em`, `referer`, `user_agent`, `pais` |
 
-O redirecionador roda de dois jeitos, com o mesmo pacote de regras (`internal/encurtador`):
+O redirecionador roda de dois jeitos, com o mesmo pacote de regras (`pkg/encurtador`):
 
 | Modo | Onde | Como grava o clique |
 |---|---|---|
@@ -63,8 +63,8 @@ encurta-br/
     ├── main.go             # modo servidor
     ├── api/index.go        # modo serverless (Vercel)
     ├── vercel.json
-    ├── internal/encurtador # regras, cache, gravador, handlers (testado sem banco)
-    ├── internal/postgres   # implementação do repositório com pgx
+    ├── pkg/encurtador # regras, cache, gravador, handlers (testado sem banco)
+    ├── pkg/postgres   # implementação do repositório com pgx
     └── Dockerfile          # multi-stage, imagem final distroless
 ```
 
