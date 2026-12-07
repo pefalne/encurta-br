@@ -27,8 +27,8 @@ jobs:
     env:
       DJANGO_DEBUG: '1'
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -49,8 +49,8 @@ jobs:
       run:
         working-directory: redirecionador
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: redirecionador/go.mod
           cache-dependency-path: redirecionador/go.sum
