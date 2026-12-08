@@ -179,7 +179,8 @@ input:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3p
 .sem-dados { color: var(--texto-3); font-size: 14px; margin-top: 14px; }
 
 /* Página inicial */
-.heroi { padding: 56px 0 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.heroi { padding: 56px 0 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+.heroi > *, .demo { min-width: 0; }
 .heroi h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1; letter-spacing: -.045em; }
 .heroi h1 em { font-style: normal; color: var(--destaque); }
 .heroi p.lead { font-size: 18px; color: var(--texto-2); margin: 22px 0 30px; max-width: 520px; }
@@ -187,7 +188,7 @@ input:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3p
 .demo { background: var(--cartao); border: 1px solid var(--borda); border-radius: 18px; padding: 22px; box-shadow: 0 30px 80px -30px rgba(255, 214, 10, .18); }
 .demo .entrada { font-family: var(--fonte-mono); font-size: 13px; color: var(--texto-3); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--raio-p); padding: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo .seta { text-align: center; color: var(--destaque); margin: 8px 0; font-size: 20px; }
-.demo .saida { font-family: var(--fonte-mono); font-size: 20px; font-weight: 600; padding: 14px; border-radius: var(--raio-p); background: var(--destaque-suave); border: 1px solid rgba(255, 214, 10, .35); color: var(--destaque); }
+.demo .saida { min-width: 0; overflow-wrap: anywhere; font-family: var(--fonte-mono); font-size: 20px; font-weight: 600; padding: 14px; border-radius: var(--raio-p); background: var(--destaque-suave); border: 1px solid rgba(255, 214, 10, .35); color: var(--destaque); }
 .demo .mini { display: flex; align-items: flex-end; gap: 4px; height: 70px; margin-top: 20px; }
 .demo .mini i { flex: 1; background: var(--destaque); border-radius: 3px 3px 0 0; opacity: .9; }
 .recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
@@ -207,7 +208,7 @@ input:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3p
 .formulario .botoes { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
-  .heroi { grid-template-columns: 1fr; padding-top: 24px; }
+  .heroi { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .recursos, .grade-3c { grid-template-columns: 1fr; }
   .grade-4 { grid-template-columns: repeat(2, 1fr); }
   .encurtar { grid-template-columns: 1fr; }
