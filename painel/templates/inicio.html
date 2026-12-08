@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 {% block titulo %}Links curtos com estatística{% endblock %}
+{% block descricao %}Encurte links, acompanhe cliques e veja estatísticas por dia, país, origem e aparelho com o Encurta.{% endblock %}
+{% block og_titulo %}Encurta · Links curtos com estatística{% endblock %}
+{% block og_descricao %}Encurte links e acompanhe de onde vêm os cliques.{% endblock %}
+{% block dados_estruturados %}
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Encurta","url":"https://encurta-painel-pefalne.vercel.app/","creator":{"@type":"Organization","name":"ENTRECHO","url":"https://www.entrecho.com.br"}}
+  </script>
+{% endblock %}
 {% block conteudo %}
 <section class="heroi">
   <div>
